@@ -228,6 +228,8 @@ def build():
     story.append(PageBreak())
     story.extend(build_section_7())
     story.append(PageBreak())
+    story.extend(build_section_7b())
+    story.append(PageBreak())
     story.extend(build_section_8())
     story.append(PageBreak())
     story.extend(build_section_9())
@@ -281,9 +283,10 @@ def build_toc():
         ("05", "Ideal Customer Profiles", "Personas by vertical"),
         ("06", "Pain-to-Value Mapping", "Where the messaging lives"),
         ("07", "Signals, Triggers &amp; Timing", "Revealed-preference, not vanity signals"),
+        ("07b", "Workflow &amp; Cold-Call Orchestration", "CRM architecture, per-portco channel mix, the call-volume reality"),
         ("08", "Cold Email Messaging Angles", "Hooks, leads, proof, subject lines"),
         ("09", "AI-Identified Opportunities", "Hypotheses not yet validated by the client"),
-        ("A", "Appendix", "Data sources &amp; open questions"),
+        ("A", "Appendix", "Data sources, commercials &amp; open questions"),
     ]
     out = [
         Spacer(1, 0.3 * inch),
@@ -308,21 +311,32 @@ def build_toc():
 def build_section_1():
     out = [
         Paragraph("01 &nbsp; Client Overview", H1),
-        Paragraph("Two layers, one outbound stack", H2),
+        Paragraph("Two motions, one outbound stack — and a terminology trap", H2),
         p(
-            "Kinetyca is operating two parallel outbound motions for Unity Partners on the same "
-            "EmailBison + Supabase infrastructure. The first layer is <b>Unity Partners itself</b> — "
-            "a lower-middle-market PE firm sourcing founder-led service businesses in its "
-            "thematic focus areas. The second layer is <b>Meaden &amp; Moore</b> (M&amp;M), "
-            "Unity's first portfolio company activated for buy-side M&amp;A add-on sourcing. "
-            "Yardmaster, Aqusag and others will follow on similar mechanics."
+            "When Unity says 'Unity work' they mean <b>two distinct motions</b>. The first is "
+            "<b>theme work</b> — sourcing for <i>new</i> platform companies in Unity's thematic "
+            "verticals (pool services, tax &amp; accounting, plumbing &amp; HVAC, legal services). "
+            "No company exists yet for those — Unity is building a platform by buying a first "
+            "business. The second is <b>portco M&amp;A</b> — add-on sourcing for <i>existing</i> "
+            "portfolio companies. Meaden &amp; Moore (M&amp;M) is the first activated portco. "
+            "Yardmaster and Aqusag are also Unity portcos but on separate Kinetyca lanes for "
+            "their own go-to-market sales, NOT for M&amp;A."
         ),
         p(
-            "M&amp;M is the live use case driving this playbook. The lists, copy, signals, "
-            "channels and offers below are written for M&amp;M's M&amp;A targets — small CPA, "
-            "specialty tax, forensic accounting, actuarial, litigation support, dispute "
-            "resolution and forensic engineering firms across the Midwest. The Unity-level "
-            "framing in Section 2 carries forward to every future portco activation."
+            "M&amp;M (portco M&amp;A) is the live use case driving this playbook. The lists, "
+            "copy, signals, channels and offers below are written for M&amp;M's M&amp;A targets — "
+            "small CPA, specialty tax, forensic accounting, actuarial, litigation support, "
+            "dispute resolution and forensic engineering firms across the Midwest. The Unity-"
+            "level framing in Section 2 carries forward to every future activation (both new "
+            "portco M&amp;A engines and the first theme-work platform build)."
+        ),
+        callout_box(
+            "<b>The bigger channel that isn't outbound:</b> Kelly Heerwagen was explicit on "
+            "the 2026-05-26 call that the <b>largest</b> portion of her job is intermediary "
+            "coverage — touching as many investment banks and M&amp;A brokers as possible. "
+            "That channel produces most of M&amp;M's deal flow today. Direct M&amp;A outbound "
+            "is roughly 1/3 of her time. Kinetyca's job is to systematize that 1/3 — not "
+            "replace the intermediary channel. Frame the work accordingly."
         ),
         Spacer(1, 0.1 * inch),
         Paragraph("Unity Partners — the firm", H2),
@@ -361,9 +375,11 @@ def build_section_1():
             "Client culture testimonials (top of website): Columbus Blue Jackets, Speedeon",
             "M&amp;A leads (CEOs): Jim Rollins, Andy Clark  •  Potential support callers: Sarah L., Rob H.",
             "Unity-side BD support: Alex Dieste, Olivia Schmidt, Zaid",
-            "CRM: HubSpot (M&amp;A environment to be built inside their existing instance)",
-            "Sales tools (historical): Apollo, Koncert",
+            "Unity BD function: <b>2 people total</b> (Kelly Heerwagen + Olivia Schmidt), expanding 300% YoY",
+            "<b>CRM architecture:</b> DealCloud for actionable pipeline (PE-built, weak API); HubSpot for outbound (M&amp;A env siloed from sales-go-to-market env per portco)",
+            "Sales tools (historical): Apollo, Concert (parallel dialing), Sales Handy",
             "Outbound channels: email + LinkedIn + cold calling + conferences; physical mailers reserved for tier-1",
+            "<b>Total target universe:</b> ~1,500 contacts active phase, ~5,000 lifetime max per portco (Kelly, 2026-05-26)",
         ]),
         Spacer(1, 0.08 * inch),
         callout_box(
@@ -829,6 +845,65 @@ def build_section_7():
     ]
 
 
+def build_section_7b():
+    return [
+        Paragraph("07b &nbsp; Workflow, Channels &amp; Cold-Call Orchestration", H1),
+        callout_box(
+            "<b>The biggest hole in the M&amp;A process is cold calling.</b> Kelly was "
+            "explicit on the 2026-05-26 call: nobody wants to do it, CEOs/partners are too "
+            "senior, the BD team is two people. Today the call work is outsourced to "
+            "Inflection Point (a buy-side broker / call shop). The Kinetyca engine has to be "
+            "designed around this constraint, not over it."
+        ),
+        Paragraph("Cold-call orchestration rule", H2),
+        p(
+            "Pre-qualify a tight tier-1 call list (revealed-preference signals + warm AGN "
+            "connections) and hand off <b>5–10 calls per week max</b> to Jim / Andy. Volume "
+            "tail (~25–40 calls/week) goes to Alex Dieste, Olivia, Maya — never to the M&amp;M "
+            "CEOs. If a portco hires its own corp-dev person (as Tropolis, Amplio, Catam "
+            "did), their internal capacity replaces the Unity-side tail handlers."
+        ),
+        Paragraph("CRM architecture (M&amp;M specific)", H2),
+        *bullets([
+            "<b>HubSpot</b> — outbound CRM. The full ~1,500-contact universe lives here. M&amp;A env must be siloed from M&amp;M's existing sales / recruiting envs. Cost scales with contact count — watch volume.",
+            "<b>DealCloud</b> — actionable-pipeline CRM (PE-purpose-built). Only ~10 / year graduate from HubSpot to DealCloud. Weak API, no good integration with Apollo / outbound tools.",
+            "<b>Apollo</b> — list building + outreach. HubSpot integration is the reason this stays in the stack despite EmailBison being preferred for sending.",
+            "<b>EmailBison</b> — Kinetyca's sending tool. Per-portco workspace. Client validated historical Smartlead → EmailBison switch doubled positive reply rates.",
+        ]),
+        Paragraph("Per-portco channel mix (intel for future Unity activations)", H2),
+        styled_table(
+            [
+                ["Portco", "Internal call resource", "Channel mix", "Notes"],
+                ["Tropolis", "FT marketing + FT cold caller", "Most advanced — trigger campaigns on tech sunsetting / industry challenges", "HubSpot for both M&amp;A and sales (siloed envs)"],
+                ["Amplio", "Corp-dev person calling", "7-step Apollo: email/email/call/call/email + Concert parallel dialing", "LinkedIn-engagement signal play validated here"],
+                ["Catam", "Cam handles cold calling", "Phone-rich, low email coverage; recently shipped first physical-mail batch", "HubSpot"],
+                ["Bing", "Scott (CEO) calls ~20 / week", "Tier-1 list ~150 people", "Smallest call universe in the portfolio"],
+                ["Yardmaster", "Sounak BD team + Joanna / Mike (client)", "Phone-rich, low email coverage; field-services", "Separate Kinetyca brain file"],
+                ["M&amp;M (live)", "Jim, Andy (CEOs, hot only) + Alex D, Olivia, Maya (tail)", "Email + LinkedIn + cold call + tier-1 physical mail + conferences", "HubSpot env to be built inside existing M&amp;M instance"],
+            ],
+            col_widths=[1.0 * inch, 1.4 * inch, 2.6 * inch, 1.7 * inch],
+        ),
+        Spacer(1, 0.1 * inch),
+        Paragraph("Physical-mail process (M&amp;M tier-1 only)", H2),
+        p(
+            "Existing client process (Kelly, 2026-05-26): Claude drafts a custom letter using "
+            "researched parameters → printed → physically signed by Jim or Andy → shipped via "
+            "UPS with delivery confirmation. Reserve for the top 10–15 named tier-1 prospects "
+            "where the per-touch cost is justified. Frame discipline matters: physical mail "
+            "only amplifies a good offer — it cannot save a weak one. Lock the email copy "
+            "first, then translate the winning value prop into the letter."
+        ),
+        Paragraph("Sequence architecture (M&amp;M default)", H3),
+        *bullets([
+            "<b>Email 1</b> (lead-magnet pitch) — Operator-to-Operator Peer Call. New thread.",
+            "<b>Email 2</b> (service-offer pitch) — succession or AI angle, depending on signal. <b>New thread, NOT a follow-up.</b> Never references Email 1, never says 'circling back.'",
+            "<b>LinkedIn</b> — connection request + light engagement on tier-1 prospects in parallel.",
+            "<b>Cold call</b> — fired only when signals stack (revealed-preference or composite Tier-2). Routed by tier.",
+            "<b>Physical mail</b> — top 10–15 prospects only. After email copy is proven.",
+        ]),
+    ]
+
+
 def build_section_8():
     return [
         Paragraph("08 &nbsp; Cold Email Messaging Angles", H1),
@@ -977,7 +1052,26 @@ def build_section_9():
 
 def build_appendix():
     return [
-        Paragraph("Appendix — Data sources &amp; gaps", H1),
+        Paragraph("Appendix — Sources, commercials &amp; gaps", H1),
+        Paragraph("Commercials", H2),
+        styled_table(
+            [
+                ["Line item", "Monthly", "Scope"],
+                ["Per-portco retainer (M&amp;M)", "$4,500", "List building + copy + sending + reporting per portco"],
+                ["Unity-level / theme retainer", "$6,500", "M&amp;A engine build (reusable across portcos in same theme)"],
+                ["<b>Pilot combined (Yardmaster + Unity)</b>", "<b>~$11,000</b>", "<b>90-day test balloon</b>"],
+                ["Pilot total commitment", "~$33,000", "Across 90 days"],
+            ],
+            col_widths=[2.6 * inch, 1.3 * inch, USABLE_W - 3.9 * inch],
+        ),
+        Spacer(1, 0.1 * inch),
+        callout_box(
+            "<b>Pricing context:</b> most Unity portcos have $0 marketing budget today. "
+            "Sounak is internally selling the spend per portco. Keep scope clean and "
+            "shippable, avoid bloat. Post-pilot, a tiered low/medium/high model is on the "
+            "table once Unity has seen real work-volume per portco profile."
+        ),
+        Spacer(1, 0.15 * inch),
         Paragraph("Sources used", H2),
         styled_table(
             [
@@ -985,9 +1079,9 @@ def build_appendix():
                 ["Business Dev Assessment - [Meaden &amp; Moore].xlsx", "Drive — 1. Analysis", "2026-05-29", "ICP, social proof, ABM plays, signals"],
                 ["UVP and Offer - [Unity].docx", "Drive — 1. Analysis", "2026-05-29", "Unity-level UVP, differentiators, irresistible offer"],
                 ["Copy of UVP and Offer - [Meaden and Moore].docx", "Drive — 1. Analysis", "2026-05-29", "M&amp;M UVP, pain points, objections"],
-                ["Onboarding | Unity Partners &lt;&gt; Kinetyca", "Fireflies transcript", "2026-05-29", "Deep ICP &amp; signals strategy call"],
-                ["Onboarding | Unity Partners &lt;&gt; Kinetyca", "Fireflies transcript", "2026-05-26", "Discovery framing call"],
-                ["Unity x Kinetyca", "Fireflies transcript", "2026-05-13", "Pricing &amp; scope alignment"],
+                ["Onboarding | Unity Partners &lt;&gt; Kinetyca", "Fireflies transcript", "2026-05-29", "ICP details, signal hierarchy, ABM ranking"],
+                ["Onboarding | Unity Partners &lt;&gt; Kinetyca", "Fireflies transcript", "2026-05-26", "Tool stack, terminology split, CRM architecture, BD team structure, cold-call gap"],
+                ["Unity x Kinetyca", "Fireflies transcript", "2026-05-13", "Pricing &amp; scope alignment ($4.5K + $6.5K, 90-day pilot)"],
                 ["Sourcing BR (SharePoint link)", "Drive — Additional Information", "2026-05-25", "Reference doc location only"],
                 ["Infra Setup [Unity].xlsx", "Drive — Email Infrastructure", "2026-05-14", "Email infrastructure plan (operational, not used here)"],
             ],
